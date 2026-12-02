@@ -3,7 +3,7 @@ import {
 	type RSDRestModel,
 	RemoteServiceDefinitionLanguageMetaData,
 	createRemoteServiceDescriptionServices,
-} from 'remote-service-description-language';
+} from '@bestsolution/rsd-language';
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { extractAstNode } from './cli-util.js';

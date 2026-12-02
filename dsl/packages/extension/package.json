@@ -86,10 +86,11 @@
         "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/* ./syntaxes/",
         "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
         "build:clean": "npm run clean && npm run build",
-        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\""
+        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\"",
+				"build-vscode": "vsce package"
     },
     "dependencies": {
-        "remote-service-description-language": "0.0.1",
+        "@bestsolution/rsd-language": "0.0.1",
         "vscode-languageclient": "~9.0.1",
         "vscode-languageserver": "~9.0.1"
     },

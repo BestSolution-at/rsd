@@ -24,7 +24,7 @@ import {
 	RSDResource,
 	EnpointPoint,
 	ErrorType,
-} from 'remote-service-description-language';
+} from '@bestsolution/rsd-language';
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
