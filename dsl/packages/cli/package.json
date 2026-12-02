@@ -13,8 +13,9 @@
         "src"
     ],
     "bin": {
-        "remote-service-description-cli": "./bin/cli.js"
+        "rsd-cli": "./bin/cli.js"
     },
+		"license": "GPL-3.0-only",
     "scripts": {
         "clean": "shx rm -fr *.tsbuildinfo out",
         "build": "echo 'No build step'",

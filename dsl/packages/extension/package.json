@@ -20,6 +20,7 @@
 			"email": "tom.schindl@bestsolution.at",
 			"url": "https://www.bestsolution.at"
 		},
+		"license": "GPL-3.0-only",
 		"publisher": "BestSolutionat",
     "contributes": {
         "languages": [
