@@ -1,5 +1,5 @@
 {
-    "name": "@bestsolution/rsd-cli",
+    "name": "remote-service-description-cli",
     "description": "The cli specific package",
     "version": "0.0.1",
     "type": "module",
