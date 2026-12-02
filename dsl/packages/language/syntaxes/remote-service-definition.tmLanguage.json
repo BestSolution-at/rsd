@@ -1,0 +1,96 @@
+{
+  "name": "remote-service-definition",
+  "scopeName": "source.remote-service-definition",
+  "fileTypes": [
+    ".rsd"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.remote-service-definition",
+      "match": "\\b(blob|boolean|descriminated-with|double|enum|error|file|float|include|int|local-date|local-date-time|local-time|long|mixin|offset-date-time|operation|patchable|record|scalar|service|short|string|throws|union|zoned-date-time)\\b|\\B(@id|@patch|@readonly|@rev|@stream)\\b"
+    },
+    {
+      "name": "string.quoted.double.remote-service-definition",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.remote-service-definition",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.remote-service-definition",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-definition"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-definition"
+            }
+          }
+        },
+				{
+          "name": "comment.block.remote-service-definition",
+          "begin": "<\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-definition"
+            }
+          },
+          "end": "\\*>",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-definition"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.remote-service-definition"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.remote-service-definition"
+        },
+        {
+          "begin": "<<",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.remote-service-definition"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.remote-service-definition"
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.remote-service-definition",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}

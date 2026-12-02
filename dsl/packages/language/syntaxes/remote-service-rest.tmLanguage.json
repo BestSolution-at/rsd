@@ -1,0 +1,96 @@
+{
+  "name": "remote-service-rest",
+  "scopeName": "source.remote-service-rest",
+  "fileTypes": [
+    ".rrsd"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.remote-service-rest",
+      "match": "\\b(DELETE|GET|PATCH|POST|PUT|as|at|cookie-param|header-param|query-param|resource)\\b"
+    },
+    {
+      "name": "string.quoted.double.remote-service-rest",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.remote-service-rest",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.remote-service-rest",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-rest"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-rest"
+            }
+          }
+        },
+				{
+          "name": "comment.block.remote-service-rest",
+          "begin": "<\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-rest"
+            }
+          },
+          "end": "\\*>",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-rest"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.remote-service-rest"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.remote-service-rest"
+        },
+        {
+          "begin": "<<",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.remote-service-rest"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.remote-service-rest"
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.remote-service-rest",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}

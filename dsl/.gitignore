@@ -7,6 +7,6 @@ dist/
 out/
 target/
 **/src/generated
-syntaxes/
+packages/extension/syntaxes/
 *.tsbuildinfo
 *.vsix
