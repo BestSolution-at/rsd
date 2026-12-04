@@ -1,8 +1,8 @@
 {
     "name": "vscode-rsd",
-    "description": "The extension specific package",
+    "description": "VS Code extension for Remote Service Definition",
     "version": "0.0.1",
-    "displayName": "rsd",
+    "displayName": "RSD - Remote Service Definition",
     "type": "module",
     "engines": {
         "vscode": "^1.67.0"
@@ -22,6 +22,9 @@
 		},
 		"license": "GPL-3.0-only",
 		"publisher": "BestSolutionat",
+		"icon": "icon.png",
+		"readme": "README.md",
+		"homepage": "https://bestsolution-at.github.io/rsd/",
     "contributes": {
         "languages": [
             {
