@@ -3,6 +3,7 @@
     "description": "The language specific package",
     "version": "0.0.1",
     "type": "module",
+    "private": false,
     "engines": {
         "node": ">=20.10.0",
         "npm": ">=10.2.3"
@@ -11,21 +12,21 @@
         "out",
         "src"
     ],
-		"repository": {
-			"type": "git",
-			"url": "https://github.com/BestSolution-at/rsd/",
-			"directory": "dsl/packages/extension"
-		},
-		"author": {
-			"name": "Tom Schindl",
-			"email": "tom.schindl@bestsolution.at",
-			"url": "https://www.bestsolution.at"
-		},
-		"license": "GPL-3.0-only",
-		"publisher": "BestSolutionat",
-		"icon": "icon.png",
-		"readme": "README.md",
-		"homepage": "https://bestsolution-at.github.io/rsd/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/BestSolution-at/rsd.git",
+        "directory": "dsl/packages/extension"
+    },
+    "author": {
+        "name": "Tom Schindl",
+        "email": "tom.schindl@bestsolution.at",
+        "url": "https://www.bestsolution.at"
+    },
+    "license": "GPL-3.0-only",
+    "publisher": "BestSolutionat",
+    "icon": "icon.png",
+    "readme": "README.md",
+    "homepage": "https://bestsolution-at.github.io/rsd/",
     "main": "./out/index.js",
     "module": "./out/index.js",
     "exports": {

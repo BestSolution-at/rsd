@@ -3,6 +3,7 @@
     "description": "The cli specific package",
     "version": "0.0.1",
     "type": "module",
+    "private": false,
     "engines": {
         "node": ">=20.10.0",
         "npm": ">=10.2.3"
@@ -13,28 +14,28 @@
         "src"
     ],
     "bin": {
-        "rsd-cli": "./bin/cli.js"
+        "rsd-cli": "bin/cli.js"
     },
-		"repository": {
-			"type": "git",
-			"url": "https://github.com/BestSolution-at/rsd/",
-			"directory": "dsl/packages/extension"
-		},
-		"author": {
-			"name": "Tom Schindl",
-			"email": "tom.schindl@bestsolution.at",
-			"url": "https://www.bestsolution.at"
-		},
-		"license": "GPL-3.0-only",
-		"publisher": "BestSolutionat",
-		"icon": "icon.png",
-		"readme": "README.md",
-		"homepage": "https://bestsolution-at.github.io/rsd/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/BestSolution-at/rsd.git",
+        "directory": "dsl/packages/extension"
+    },
+    "author": {
+        "name": "Tom Schindl",
+        "email": "tom.schindl@bestsolution.at",
+        "url": "https://www.bestsolution.at"
+    },
+    "license": "GPL-3.0-only",
+    "publisher": "BestSolutionat",
+    "icon": "icon.png",
+    "readme": "README.md",
+    "homepage": "https://bestsolution-at.github.io/rsd/",
     "scripts": {
         "clean": "shx rm -fr *.tsbuildinfo out",
         "build": "echo 'No build step'",
         "build:clean": "npm run clean && npm run build",
-				"test": "vitest run"
+        "test": "vitest run"
     },
     "dependencies": {
         "@bestsolution/rsd-language": "0.0.1",
