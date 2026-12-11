@@ -1,8 +1,8 @@
 {
     "name": "vscode-rsd",
-    "description": "The extension specific package",
+    "description": "VS Code extension for Remote Service Definition",
     "version": "0.0.1",
-    "displayName": "rsd",
+    "displayName": "RSD - Remote Service Definition",
     "type": "module",
     "engines": {
         "vscode": "^1.67.0"
@@ -10,6 +10,21 @@
     "categories": [
         "Programming Languages"
     ],
+		"repository": {
+			"type": "git",
+			"url": "https://github.com/BestSolution-at/rsd/",
+			"directory": "dsl/packages/extension"
+		},
+		"author": {
+			"name": "Tom Schindl",
+			"email": "tom.schindl@bestsolution.at",
+			"url": "https://www.bestsolution.at"
+		},
+		"license": "GPL-3.0-only",
+		"publisher": "BestSolutionat",
+		"icon": "icon.png",
+		"readme": "README.md",
+		"homepage": "https://bestsolution-at.github.io/rsd/",
     "contributes": {
         "languages": [
             {
@@ -74,10 +89,11 @@
         "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/* ./syntaxes/",
         "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
         "build:clean": "npm run clean && npm run build",
-        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\""
+        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\"",
+				"build-vscode": "vsce package"
     },
     "dependencies": {
-        "remote-service-description-language": "0.0.1",
+        "@bestsolution/rsd-language": "0.0.1",
         "vscode-languageclient": "~9.0.1",
         "vscode-languageserver": "~9.0.1"
     },

@@ -1,0 +1,71 @@
+{
+  "name": "remote-service-persistence",
+  "scopeName": "source.remote-service-persistence",
+  "fileTypes": [
+    ".rom"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.remote-service-persistence",
+      "match": "\\b(abstract|boolean|double|entity|enum|extends|float|include|int|local-date|local-date-time|local-time|long|mixin|offset-date-time|on|scalar|short|string|zoned-date-time)\\b|\\B(@container|@contains|@id|@ref|@rev|@unique-key)\\b"
+    },
+    {
+      "name": "string.quoted.double.remote-service-persistence",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.remote-service-persistence",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.remote-service-persistence",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-persistence"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.remote-service-persistence"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.remote-service-persistence"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.remote-service-persistence"
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.remote-service-persistence",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}
