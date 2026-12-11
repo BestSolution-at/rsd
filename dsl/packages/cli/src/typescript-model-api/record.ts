@@ -158,7 +158,7 @@ export function RecordType(
 	const node = new CompositeGeneratorNode();
 	node.append(`export type ${t.name} = {`, NL);
 	node.indent(classBody => {
-		if (t.resolved.unions.length === 1) {
+		if (t.resolved.unions.length >= 1) {
 			const alias = t.resolved.unions[0].descriminatorAliases?.[t.name] ?? t.name;
 			classBody.append(`'${t.resolved.unions[0].descriminator}': '${alias}';`, NL);
 		}
@@ -246,7 +246,7 @@ export function FromJSON(
 
 		fBody.append('return {', NL);
 		fBody.indent(pBody => {
-			if (t.resolved.unions.length === 1) {
+			if (t.resolved.unions.length >= 1) {
 				const alias = t.resolved.unions[0].descriminatorAliases?.[t.name] ?? t.name;
 				pBody.append(`'${t.resolved.unions[0].descriminator}': '${alias}',`, NL);
 			}
@@ -407,7 +407,7 @@ export function RecordTypePatch(
 	const node = new CompositeGeneratorNode();
 	node.append(`export type ${t.name}Patch = {`, NL);
 	node.indent(classBody => {
-		if (t.resolved.unions.length === 1) {
+		if (t.resolved.unions.length >= 1) {
 			const alias = t.resolved.unions[0].descriminatorAliases?.[t.name] ?? t.name;
 			classBody.append(`'${t.resolved.unions[0].descriminator}': 'patch:${alias}';`, NL);
 		}
@@ -736,7 +736,7 @@ export function FromJSONPatch(
 
 		fBody.append('return {', NL);
 		fBody.indent(pBody => {
-			if (t.resolved.unions.length === 1) {
+			if (t.resolved.unions.length >= 1) {
 				const alias = t.resolved.unions[0].descriminatorAliases?.[t.name] ?? t.name;
 				pBody.append(`'${t.resolved.unions[0].descriminator}': 'patch:${alias}',`, NL);
 			}

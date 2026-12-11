@@ -51,33 +51,8 @@
             }
           }
         },
-				{
-          "name": "comment.block.remote-service-rest",
-          "begin": "<\\*",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.comment.remote-service-rest"
-            }
-          },
-          "end": "\\*>",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.comment.remote-service-rest"
-            }
-          }
-        },
         {
           "begin": "//",
-          "beginCaptures": {
-            "1": {
-              "name": "punctuation.whitespace.comment.leading.remote-service-rest"
-            }
-          },
-          "end": "(?=$)",
-          "name": "comment.line.remote-service-rest"
-        },
-        {
-          "begin": "<<",
           "beginCaptures": {
             "1": {
               "name": "punctuation.whitespace.comment.leading.remote-service-rest"

@@ -30121,6 +30121,122 @@
         "required": [
           "message"
         ]
+      },
+      "MultiUnionA": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "MultiUnionB": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "MultiUnionC": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "pattern": "\\d\\d\\d\\d-\\d\\d-\\d\\d",
+            "format": "date"
+          },
+          "@type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "property"
+        ]
+      },
+      "MultiUnionAll": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MultiUnionA"
+          },
+          {
+            "$ref": "#/components/schemas/MultiUnionB"
+          },
+          {
+            "$ref": "#/components/schemas/MultiUnionC"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MultiUnionA": "#/components/schemas/MultiUnionA",
+            "MultiUnionB": "#/components/schemas/MultiUnionB",
+            "MultiUnionC": "#/components/schemas/MultiUnionC"
+          }
+        }
+      },
+      "MultiUnionAB": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MultiUnionA"
+          },
+          {
+            "$ref": "#/components/schemas/MultiUnionB"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MultiUnionA": "#/components/schemas/MultiUnionA",
+            "MultiUnionB": "#/components/schemas/MultiUnionB"
+          }
+        }
+      },
+      "MultiUnionAC": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MultiUnionA"
+          },
+          {
+            "$ref": "#/components/schemas/MultiUnionC"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MultiUnionA": "#/components/schemas/MultiUnionA",
+            "MultiUnionC": "#/components/schemas/MultiUnionC"
+          }
+        }
+      },
+      "MultiUnionBC": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MultiUnionB"
+          },
+          {
+            "$ref": "#/components/schemas/MultiUnionC"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "@type",
+          "mapping": {
+            "MultiUnionB": "#/components/schemas/MultiUnionB",
+            "MultiUnionC": "#/components/schemas/MultiUnionC"
+          }
+        }
       }
     }
   }

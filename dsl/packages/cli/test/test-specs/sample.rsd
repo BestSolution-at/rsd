@@ -589,6 +589,23 @@ record ErrorData {
 	message: string
 }
 
+record MultiUnionA {
+	property: string
+}
+
+record MultiUnionB {
+	property: string
+}
+
+record MultiUnionC {
+	property: local-date
+}
+
+union MultiUnionAll = MultiUnionA | MultiUnionB | MultiUnionC;
+union MultiUnionAB = MultiUnionA | MultiUnionB;
+union MultiUnionAC = MultiUnionA | MultiUnionC;
+union MultiUnionBC = MultiUnionB | MultiUnionC;
+
 error SampleError;
 error SampleError2;
 error SampleErrorWithValue = ErrorData;

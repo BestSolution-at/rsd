@@ -27,6 +27,13 @@ import dev.rsdlang.sample.server.model.impl.json.EnumRecordDataImpl;
 import dev.rsdlang.sample.server.model.impl.json.ErrorDataDataImpl;
 import dev.rsdlang.sample.server.model.impl.json.MixedResultDataImpl;
 import dev.rsdlang.sample.server.model.impl.json.MixinRecordDataImpl;
+import dev.rsdlang.sample.server.model.impl.json.MultiUnionABDataImpl;
+import dev.rsdlang.sample.server.model.impl.json.MultiUnionACDataImpl;
+import dev.rsdlang.sample.server.model.impl.json.MultiUnionADataImpl;
+import dev.rsdlang.sample.server.model.impl.json.MultiUnionAllDataImpl;
+import dev.rsdlang.sample.server.model.impl.json.MultiUnionBCDataImpl;
+import dev.rsdlang.sample.server.model.impl.json.MultiUnionBDataImpl;
+import dev.rsdlang.sample.server.model.impl.json.MultiUnionCDataImpl;
 import dev.rsdlang.sample.server.model.impl.json.PatchableEnumInlineRecordDataImpl;
 import dev.rsdlang.sample.server.model.impl.json.PatchableEnumInlineRecordPatchImpl;
 import dev.rsdlang.sample.server.model.impl.json.PatchableEnumRecordDataImpl;
@@ -85,6 +92,13 @@ import dev.rsdlang.sample.server.model.impl.json.UnionDataImpl;
 import dev.rsdlang.sample.server.model.impl.json.UploadMixedResultDataImpl;
 import dev.rsdlang.sample.server.model.MixedResult;
 import dev.rsdlang.sample.server.model.MixinRecord;
+import dev.rsdlang.sample.server.model.MultiUnionA;
+import dev.rsdlang.sample.server.model.MultiUnionAB;
+import dev.rsdlang.sample.server.model.MultiUnionAC;
+import dev.rsdlang.sample.server.model.MultiUnionAll;
+import dev.rsdlang.sample.server.model.MultiUnionB;
+import dev.rsdlang.sample.server.model.MultiUnionBC;
+import dev.rsdlang.sample.server.model.MultiUnionC;
 import dev.rsdlang.sample.server.model.PatchableEnumInlineRecord;
 import dev.rsdlang.sample.server.model.PatchableEnumRecord;
 import dev.rsdlang.sample.server.model.PatchableRecord;
@@ -317,6 +331,15 @@ public class RestBuilderFactory implements BuilderFactory {
 		if (type == ErrorData.DataBuilder.class) {
 			return type.cast(ErrorDataDataImpl.builder());
 		}
+		if (type == MultiUnionA.DataBuilder.class) {
+			return type.cast(MultiUnionADataImpl.builder());
+		}
+		if (type == MultiUnionB.DataBuilder.class) {
+			return type.cast(MultiUnionBDataImpl.builder());
+		}
+		if (type == MultiUnionC.DataBuilder.class) {
+			return type.cast(MultiUnionCDataImpl.builder());
+		}
 		throw new IllegalArgumentException("Unsupported Builder '%s'".formatted(type));
 	}
 
@@ -507,6 +530,15 @@ public class RestBuilderFactory implements BuilderFactory {
 		if (type == ErrorData.Data.class) {
 			return type.cast(ErrorDataDataImpl.of(data));
 		}
+		if (type == MultiUnionA.Data.class) {
+			return type.cast(MultiUnionADataImpl.of(data));
+		}
+		if (type == MultiUnionB.Data.class) {
+			return type.cast(MultiUnionBDataImpl.of(data));
+		}
+		if (type == MultiUnionC.Data.class) {
+			return type.cast(MultiUnionCDataImpl.of(data));
+		}
 		if (type == Union.Data.class) {
 			return type.cast(UnionDataImpl.of(data));
 		}
@@ -515,6 +547,18 @@ public class RestBuilderFactory implements BuilderFactory {
 		}
 		if (type == PatchableUnion.Patch.class) {
 			return type.cast(PatchableUnionPatchImpl.of(data));
+		}
+		if (type == MultiUnionAll.Data.class) {
+			return type.cast(MultiUnionAllDataImpl.of(data));
+		}
+		if (type == MultiUnionAB.Data.class) {
+			return type.cast(MultiUnionABDataImpl.of(data));
+		}
+		if (type == MultiUnionAC.Data.class) {
+			return type.cast(MultiUnionACDataImpl.of(data));
+		}
+		if (type == MultiUnionBC.Data.class) {
+			return type.cast(MultiUnionBCDataImpl.of(data));
 		}
 
 		throw new IllegalArgumentException("Unsupported Builder '%s'".formatted(type));

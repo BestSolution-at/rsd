@@ -4812,6 +4812,111 @@
         }
       ],
       "doc": ""
+    },
+    {
+      "@type": "RecordType",
+      "name": "MultiUnionA",
+      "patchable": false,
+      "mixins": [],
+      "properties": [
+        {
+          "@type": "Property",
+          "name": "property",
+          "array": false,
+          "readonly": false,
+          "optional": false,
+          "nullable": false,
+          "variant": "builtin",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "doc": ""
+    },
+    {
+      "@type": "RecordType",
+      "name": "MultiUnionB",
+      "patchable": false,
+      "mixins": [],
+      "properties": [
+        {
+          "@type": "Property",
+          "name": "property",
+          "array": false,
+          "readonly": false,
+          "optional": false,
+          "nullable": false,
+          "variant": "builtin",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "doc": ""
+    },
+    {
+      "@type": "RecordType",
+      "name": "MultiUnionC",
+      "patchable": false,
+      "mixins": [],
+      "properties": [
+        {
+          "@type": "Property",
+          "name": "property",
+          "array": false,
+          "readonly": false,
+          "optional": false,
+          "nullable": false,
+          "variant": "builtin",
+          "type": "local-date",
+          "doc": ""
+        }
+      ],
+      "doc": ""
+    },
+    {
+      "@type": "UnionType",
+      "name": "MultiUnionAll",
+      "patchable": false,
+      "types": [
+        "MultiUnionA",
+        "MultiUnionB",
+        "MultiUnionC"
+      ],
+      "descriminator": "@type",
+      "doc": ""
+    },
+    {
+      "@type": "UnionType",
+      "name": "MultiUnionAB",
+      "patchable": false,
+      "types": [
+        "MultiUnionA",
+        "MultiUnionB"
+      ],
+      "descriminator": "@type",
+      "doc": ""
+    },
+    {
+      "@type": "UnionType",
+      "name": "MultiUnionAC",
+      "patchable": false,
+      "types": [
+        "MultiUnionA",
+        "MultiUnionC"
+      ],
+      "descriminator": "@type",
+      "doc": ""
+    },
+    {
+      "@type": "UnionType",
+      "name": "MultiUnionBC",
+      "patchable": false,
+      "types": [
+        "MultiUnionB",
+        "MultiUnionC"
+      ],
+      "descriminator": "@type",
+      "doc": ""
     }
   ],
   "services": [

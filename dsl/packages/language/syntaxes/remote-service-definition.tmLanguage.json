@@ -51,33 +51,8 @@
             }
           }
         },
-				{
-          "name": "comment.block.remote-service-definition",
-          "begin": "<\\*",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.comment.remote-service-definition"
-            }
-          },
-          "end": "\\*>",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.comment.remote-service-definition"
-            }
-          }
-        },
         {
           "begin": "//",
-          "beginCaptures": {
-            "1": {
-              "name": "punctuation.whitespace.comment.leading.remote-service-definition"
-            }
-          },
-          "end": "(?=$)",
-          "name": "comment.line.remote-service-definition"
-        },
-        {
-          "begin": "<<",
           "beginCaptures": {
             "1": {
               "name": "punctuation.whitespace.comment.leading.remote-service-definition"
